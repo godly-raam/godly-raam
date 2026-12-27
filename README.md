@@ -2,9 +2,7 @@
 
 <img src="assets/studio-hero.svg" alt="Pixel art studio of Banshōman: weather window, commit monitor, language shelf and a sleeping cat" width="840">
 
-<sub>The window shows the weather in Earth right now. The monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
-
-[GitHub](https://github.com/godly-raam) · [Website](https://github.com/godly-raam) · [X](https://x.com)
+[GitHub](https://github.com/godly-raam) · [TryHackMe](https://tryhackme.com/p/Banshoman) · [Website](https://banshoman.nekoweb.org/)
 
 <img src="assets/about-card.svg" alt="About Banshōman" width="840">
 

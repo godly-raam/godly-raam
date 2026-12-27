@@ -472,13 +472,16 @@ def draw_window(svg: SVG, kind: str) -> None:
         svg.rect(64, 52, 4, 4, "#f5c242")
         svg.rect(104, 56, 4, 4, "#f5c242")
         svg.rect(68, 82, 4, 4, "#f5c242")
-        # clouds
+        # Drift the cloud layers together so their pixel shapes stay intact.
+        svg.raw('<g><animateTransform attributeName="transform" type="translate" values="0 0; 6 0; 0 0" dur="12s" repeatCount="indefinite"/>')
         svg.rect(148, 58, 44, 10, "#ffffff")
         svg.rect(156, 52, 24, 8, "#ffffff")
         svg.rect(166, 48, 12, 6, "#ffffff")
         svg.rect(64, 124, 36, 8, "#ffffff")
         svg.rect(72, 118, 20, 8, "#ffffff")
+        svg.raw("</g>")
     elif kind == "cloudy":
+        svg.raw('<g><animateTransform attributeName="transform" type="translate" values="0 0; 6 0; 0 0" dur="12s" repeatCount="indefinite"/>')
         svg.rect(62, 72, 56, 16, "#d5dde8")
         svg.rect(72, 64, 30, 10, "#ffffff")
         svg.rect(94, 68, 18, 8, "#e8eef6")
@@ -489,11 +492,14 @@ def draw_window(svg: SVG, kind: str) -> None:
         svg.rect(76, 108, 26, 10, "#ffffff")
         svg.rect(148, 126, 48, 10, "#d5dde8")
         svg.rect(160, 118, 24, 8, "#e8eef6")
+        svg.raw("</g>")
     elif kind == "rain":
+        svg.raw('<g><animateTransform attributeName="transform" type="translate" values="0 0; 4 0; 0 0" dur="10s" repeatCount="indefinite"/>')
         svg.rect(62, 66, 56, 16, "#6c7f95")
         svg.rect(72, 58, 30, 10, "#7c8ea3")
         svg.rect(144, 70, 52, 14, "#6c7f95")
         svg.rect(154, 62, 28, 10, "#7c8ea3")
+        svg.raw("</g>")
         for i in range(10):
             rx = 62 + i * 14
             ry = 110 if i % 2 == 0 else 128
@@ -591,6 +597,7 @@ def draw_shelves(svg: SVG, books: list[tuple[str, int]]) -> None:
 
 def draw_cat(svg: SVG) -> None:
     orange, dark = "#d98a3c", "#a8622c"
+    svg.raw('<g><animateTransform attributeName="transform" type="translate" values="0 0; 0 -2; 0 0" dur="3s" repeatCount="indefinite"/>')
     svg.rect(700, 366, 92, 22, orange)
     svg.rect(700, 362, 18, 12, orange)
     svg.rect(704, 356, 8, 8, orange)
@@ -603,10 +610,12 @@ def draw_cat(svg: SVG) -> None:
     svg.rect(726, 386, 8, 4, orange)
     svg.rect(760, 386, 8, 4, orange)
     svg.rect(782, 386, 8, 4, orange)
+    svg.raw("</g><g fill=\"#c9d1d9\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0; 0 -8; 0 0\" dur=\"3.6s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0.45;1;0.45\" dur=\"3.6s\" repeatCount=\"indefinite\"/>")
     for tx, ty in ((728, 344), (744, 330), (760, 316)):
         svg.rect(tx, ty, 9, 3, "#c9d1d9")
         svg.rect(tx + 6, ty + 3, 3, 3, "#c9d1d9")
         svg.rect(tx, ty + 6, 9, 3, "#c9d1d9")
+    svg.raw("</g>")
 
 
 def draw_desk(svg: SVG) -> None:
@@ -634,6 +643,7 @@ def draw_monitor(svg: SVG, commits: list[tuple[str, str]]) -> None:
         label = f"{repo}: {message}"
         svg.text(pf.fit(label, 234, 1), 302, y, scale=1, fill="#58d668")
         y += 10
+    svg.raw('<rect x="302" y="253" width="4" height="4" fill="#58d668"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>')
 
 
 def draw_lamp(svg: SVG) -> None:
@@ -650,10 +660,12 @@ def draw_mug(svg: SVG) -> None:
     svg.rect(600, 252, 38, 4, "#c9c9c9")
     svg.rect(638, 258, 6, 16, "#e6e6e6")
     svg.rect(640, 262, 6, 10, "#161b22")
-    svg.rect(606, 256, 26, 3, "#4a3525")
-    svg.rect(606, 240, 4, 4, "#4b5362")
-    svg.rect(616, 232, 4, 4, "#4b5362")
-    svg.rect(626, 242, 4, 4, "#4b5362")
+    svg.rect(606, 256, 26, 3, "#4b3525")
+    svg.raw('<g fill="#c9d1d9" opacity="0.75"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 -14" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0" dur="2.8s" repeatCount="indefinite"/>')
+    svg.rect(606, 240, 4, 4, "#c9d1d9")
+    svg.rect(616, 232, 4, 4, "#c9d1d9")
+    svg.rect(626, 242, 4, 4, "#c9d1d9")
+    svg.raw("</g>")
 
 
 def draw_chair(svg: SVG) -> None:
@@ -871,9 +883,7 @@ def build_readme(project_urls: dict[str, str]) -> str:
 
 <img src="assets/studio-hero.svg" alt="Pixel art studio of {DISPLAY_NAME}: weather window, commit monitor, language shelf and a sleeping cat" width="840">
 
-<sub>The window shows the weather in Earth right now. The monitor scrolls my latest commits; the shelf holds a book for each language I write.</sub>
-
-[GitHub](https://github.com/{USER}) · [Website](https://github.com/{USER}) · [X](https://x.com)
+[GitHub](https://github.com/{USER}) · [TryHackMe](https://tryhackme.com/p/Banshoman) · [Website](https://banshoman.nekoweb.org/)
 
 <img src="assets/about-card.svg" alt="About {DISPLAY_NAME}" width="840">
 
